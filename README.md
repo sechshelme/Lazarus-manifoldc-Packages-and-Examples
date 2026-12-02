@@ -1,6 +1,6 @@
-# Lazarus / Free Pascal Bindings for ManifoldC (v3.5.5)
+# Lazarus / Free Pascal Bindings for ManifoldC
 
-Free Pascal and Lazarus bindings for the C-API (`manifoldc`) of the [Manifold](https://github.com) geometry library for generating and processing 3D manifold meshes.
+Free Pascal and Lazarus bindings for the C-API (`manifoldc`) of the [Manifold](https://github.com/elalish/manifold) geometry library for generating and processing 3D manifold meshes.
 
 ## Overview
 
