@@ -1,7 +1,6 @@
 program project1;
 
 uses
-  types,
   fp_manifoldc;
 
   procedure main;

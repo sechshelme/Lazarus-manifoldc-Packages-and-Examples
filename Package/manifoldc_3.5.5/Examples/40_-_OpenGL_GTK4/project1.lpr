@@ -19,7 +19,7 @@ uses
     window, box, button, gl_area, grid: PGtkWidget;
     i: integer;
   const
-    c = 5;
+    c = 6;
     r = 5;
   begin
     g_object_set(gtk_settings_get_default, 'gtk-application-prefer-dark-theme', gTrue, nil);
@@ -28,7 +28,7 @@ uses
     window := gtk_application_window_new(app);
     gtk_window_set_decorated(GTK_WINDOW(window), True);
     gtk_window_set_title(GTK_WINDOW(window), 'GTK4 and Manifold Demo');
-    gtk_window_set_default_size(GTK_WINDOW(window), 400, 400);
+    gtk_window_set_default_size(GTK_WINDOW(window), 640, 480);
 
     box := gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_window_set_child(GTK_WINDOW(window), box);
