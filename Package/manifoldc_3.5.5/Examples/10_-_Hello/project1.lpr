@@ -6,7 +6,7 @@ uses
   procedure main;
   var
     m_size: Tsize_t;
-    cube_mem, holeX_mem,diff1_mem,    final_mem, mesh_mem: Pointer;
+    cube_mem, holeX_mem, diff1_mem, final_mem, mesh_mem: Pointer;
     cube, hole, final_res: PManifoldManifold;
     mesh: PManifoldMeshGL;
     n_verts, n_tris, n_props: longint;
@@ -36,9 +36,9 @@ uses
     n_props := manifold_meshgl_num_prop(mesh);
 
     WriteLn('--- MANIFOLD CSG ERGEBNIS ---');
-    WriteLn('n_verts: ', n_verts);
-    WriteLn('n_tris: ', n_tris);
-    WriteLn('n_props: ', n_props);
+    WriteLn('n_verts: ', n_verts: 3);
+    WriteLn('n_tris:  ', n_tris: 3);
+    WriteLn('n_props: ', n_props: 3);
 
     verts_data := PSingle(GetMem(n_verts * n_props * sizeof(single)));
     tris_data := Puint32_t(GetMem(n_tris * 3 * sizeof(Tuint32_t)));

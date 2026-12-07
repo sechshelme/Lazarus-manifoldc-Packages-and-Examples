@@ -36,7 +36,7 @@ type
     VAO, VBO, EBO, UBO: TGLuint;
     shader: PShader;
     IndexCount: TGLsizei;
-    w, step: single;
+    ang, step: single;
     manifoldmesh: TManifold_Mesh;
     mesh_ready, is_unrealized: boolean;
   end;
@@ -154,14 +154,14 @@ begin
         glBindVertexArray(VAO);
 
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
-        glBufferData(GL_ARRAY_BUFFER, manifoldmesh.get_n_verts * 6 * SizeOf(TGLfloat), manifoldmesh.get_verts_data, GL_STATIC_DRAW);
+        glBufferData(GL_ARRAY_BUFFER, manifoldmesh.get_verts_cnt * 6 * SizeOf(TGLfloat), manifoldmesh.get_verts_data, GL_STATIC_DRAW);
 
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, manifoldmesh.get_n_tris * 3 * SizeOf(TGLuint), manifoldmesh.get_tris_data, GL_STATIC_DRAW);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, manifoldmesh.get_tris_cnt * 3 * SizeOf(TGLuint), manifoldmesh.get_tris_data, GL_STATIC_DRAW);
 
         glBindVertexArray(0);
 
-        IndexCount := manifoldmesh.get_n_tris * 3;
+        IndexCount := manifoldmesh.get_tris_cnt * 3;
       end;
 
       g_thread_pool_push(worker_pool, area, nil);
@@ -246,6 +246,8 @@ const
   scale = 1.5;
 var
   priv: PInstPriv;
+  w, h: LongInt;
+  aspect: Single;
 begin
   priv := GetPriv(area);
   with priv^ do begin
@@ -253,21 +255,29 @@ begin
       Exit(False);
     end;
 
+    w := gtk_widget_get_width(GTK_WIDGET(area));
+    h := gtk_widget_get_height(GTK_WIDGET(area));
+
     glClearColor(0.05, 0.05, 0.1, 1.0);
     glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT);
 
     if IndexCount > 0 then begin
+      if w > h then begin
+        glmc_frustum(-w / h, w / h, -1.0, 1.0, 1.5, 100.0, UBOBuffer.proj);
+      end else begin
+        glmc_frustum(-1.0, 1.0, -h / w, h / w, 1.5, 100.0, UBOBuffer.proj);
+      end;
+
       glEnable(GL_DEPTH_TEST);
       shader_use_program(shader);
 
-      glmc_frustum(-1.0, 1.0, -1.0, 1.0, 1.5, 100.0, UBOBuffer.proj);
       glmc_mat4_identity(UBOBuffer.view);
       glmc_mat4_identity(UBOBuffer.model);
 
       glmc_translate(UBOBuffer.model, [0.0, 0.0, -30.0]);
       glmc_scale_uni(UBOBuffer.model, scale);
-      glmc_rotate(UBOBuffer.model, w * pi / 360 * step, [1.0, 0.8, 0.3]);
-      w := w + 0.8;
+      glmc_rotate(UBOBuffer.model, ang * pi / 360 * step, [1.0, 0.8, 0.3]);
+      ang := ang + 0.8;
 
       glBindBuffer(GL_UNIFORM_BUFFER, UBO);
       glBindBufferBase(GL_UNIFORM_BUFFER, 0, UBO);

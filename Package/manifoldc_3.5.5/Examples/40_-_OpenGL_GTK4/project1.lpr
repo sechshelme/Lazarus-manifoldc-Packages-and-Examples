@@ -53,7 +53,6 @@ uses
     gtk_window_present(GTK_WINDOW(window));
   end;
 
-
   procedure main;
   var
     app: PGtkApplication;

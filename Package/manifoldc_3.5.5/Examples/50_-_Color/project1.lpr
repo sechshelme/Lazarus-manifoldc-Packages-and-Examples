@@ -87,8 +87,7 @@ type
       r := verts_data[i * n_props + 3];
       g := verts_data[i * n_props + 4];
       b := verts_data[i * n_props + 5];
-      WriteLn(i: 3, '  ', x: 5: 2, ' / ', y: 5: 2, ' / ', z: 5: 2,
-        '  |  RGB: ', r: 3: 1, ' / ', g: 3: 1, ' / ', b: 3: 1);
+      WriteLn(i: 3, '  ', x: 5: 2, ' / ', y: 5: 2, ' / ', z: 5: 2, '  |  RGB: ', r: 3: 1, ' / ', g: 3: 1, ' / ', b: 3: 1);
     end;
 
     WriteLn(#10'Liste aller Dreiecke (Indices):');

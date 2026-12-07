@@ -9,6 +9,8 @@ uses
 type
   TDrawFunc = function: TManifoldClass;
 
+  { TManifold_Mesh }
+
   TManifold_Mesh = class(TObject)
   protected
     mesh: TMeshGLClass;
@@ -16,9 +18,9 @@ type
     constructor Create(drawfunc: TDrawFunc);
     destructor Destroy; override;
     function get_verts_data: Psingle;
-    function get_n_verts: Tsize_t;
-    function get_tris_data: Puint32_t;
-    function get_n_tris: Tsize_t;
+    function get_verts_cnt: SizeUInt;
+    function get_tris_data: PUInt32;
+    function get_tris_cnt: SizeUInt;
   end;
 
 implementation
@@ -68,7 +70,7 @@ begin
   end;
 end;
 
-function TManifold_Mesh.get_n_verts: Tsize_t;
+function TManifold_Mesh.get_verts_cnt: SizeUInt;
 begin
   if mesh = nil then begin
     Result := 0;
@@ -77,7 +79,7 @@ begin
   end;
 end;
 
-function TManifold_Mesh.get_tris_data: Puint32_t;
+function TManifold_Mesh.get_tris_data: PUInt32;
 begin
   if mesh = nil then begin
     Result := nil;
@@ -86,7 +88,7 @@ begin
   end;
 end;
 
-function TManifold_Mesh.get_n_tris: Tsize_t;
+function TManifold_Mesh.get_tris_cnt: SizeUInt;
 begin
   if mesh = nil then begin
     Result := 0;
